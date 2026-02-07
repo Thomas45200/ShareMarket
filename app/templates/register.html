@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+<h2>Inscription</h2>
+
+<form method="post">
+  <label>Email</label><br>
+  <input name="email" type="email" required><br><br>
+
+  <label>Mot de passe (min 8 caractères)</label><br>
+  <input name="password" type="password" minlength="8" required><br><br>
+
+  <label>Rôle</label><br>
+  <select name="role">
+    <option value="CLIENT">Client</option>
+    <option value="PROVIDER">Fournisseur</option>
+  </select>
+  <p style="font-size: 0.9em;">
+    (Le rôle ADMIN n’est jamais attribué via l’inscription)
+  </p>
+
+  <button type="submit">Créer le compte</button>
+</form>
+
+<p><a href="/login">Déjà un compte ? Connexion</a></p>
+{% endblock %}

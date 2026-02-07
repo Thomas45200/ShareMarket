@@ -1,0 +1,22 @@
+# Environnement virtuel
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Variables sensibles
+.env
+*.env
+
+# Base de données locale / instance
+instance/
+*.db
+
+# Logs
+*.log
+
+# IDE
+.vscode/

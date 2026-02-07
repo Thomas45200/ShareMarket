@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+<h2>Dashboard Administrateur</h2>
+
+<h3>Utilisateurs</h3>
+{% if users|length == 0 %}
+  <p>Aucun utilisateur.</p>
+{% else %}
+  <ul>
+  {% for u in users %}
+    <li>#{{ u.id }} — {{ u.email }} — rôle: <strong>{{ u.role }}</strong></li>
+  {% endfor %}
+  </ul>
+{% endif %}
+
+<hr>
+
+<h3>Services</h3>
+{% if services|length == 0 %}
+  <p>Aucun service.</p>
+{% else %}
+  <ul>
+  {% for s in services %}
+    <li>#{{ s.id }} — <strong>{{ s.title }}</strong> — {{ s.price }} € — owner_id: {{ s.owner_id }}</li>
+  {% endfor %}
+  </ul>
+{% endif %}
+
+<hr>
+
+<h3>Commandes</h3>
+{% if orders|length == 0 %}
+  <p>Aucune commande.</p>
+{% else %}
+  <ul>
+  {% for o in orders %}
+    <li>#{{ o.id }} — service_id: {{ o.service_id }} — buyer_id: {{ o.buyer_id }} — statut: <strong>{{ o.status }}</strong></li>
+  {% endfor %}
+  </ul>
+{% endif %}
+
+{% endblock %}

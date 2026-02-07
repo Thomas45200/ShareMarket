@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}ShareMarket{% endblock %}</title>
+</head>
+<body>
+  <h1>ShareMarket</h1>
+  <p>
+    <a href="/">Accueil</a> |
+    <a href="/services">Services</a> |
+    
+    {% if current_user.is_authenticated and current_user.role in ["PROVIDER", "ADMIN"] %}
+    <a href="/my/orders">Commandes Reçus</a> |
+    {% endif %}
+    {% if current_user.is_authenticated and current_user.role in ["CLIENT", "ADMIN"] %}
+    <a href="/my/orders">Mes Commandes</a> |
+    {% endif %}
+    {% if current_user.is_authenticated and current_user.role == "ADMIN" %}
+    <a href="/admin">Admin</a> |
+    {% endif %}
+    
+    <a href="/register">Inscription</a> |
+    <a href="/login">Connexion</a>
+
+
+  </p>
+
+  <form method="post" action="/logout" style="display:inline;">
+    <button type="submit">Logout</button>
+  </form>
+
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

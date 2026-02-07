@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Nouveau service{% endblock %}
+{% block content %}
+<h2>Créer un service</h2>
+
+<form method="post">
+  <label>Titre</label><br>
+  <input name="title" maxlength="120" required><br><br>
+
+  <label>Description</label><br>
+  <textarea name="description" maxlength="2000" required></textarea><br><br>
+
+  <label>Prix (en euros)</label><br>
+  <input name="price" type="number" min="0" required><br><br>
+
+  <button type="submit">Créer</button>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Services{% endblock %}
+{% block content %}
+<h2>Services</h2>
+
+{% if services|length == 0 %}
+  <p>Aucun service pour l’instant.</p>
+{% else %}
+  <ul>
+  {% for s in services %}
+    <li>
+      <strong>{{ s.title }}</strong> — {{ (s.price_cents // 100) }} €
+      <br>
+      <small>{{ s.description }}</small>
+        {% if current_user.is_authenticated and current_user.role == "CLIENT" %}
+        <form method="post" action="/services/{{ s.id }}/order" style="margin-top:6px;">
+        <button type="submit">Commander</button>
+        </form>
+        {% endif %}
+      {% if current_user.is_authenticated and (current_user.role == "ADMIN" or current_user.id == s.owner_id) %}
+        <form method="post" action="/services/{{ s.id }}/delete" style="margin-top:6px;">
+          <button type="submit">Supprimer</button>
+        </form>
+      {% endif %}
+    </li>
+    <hr>
+  {% endfor %}
+  </ul>
+{% endif %}
+
+{% if current_user.is_authenticated and (current_user.role == "PROVIDER" or current_user.role == "ADMIN") %}
+  <p><a href="/services/new">➕ Créer un service</a></p>
+{% endif %}
+{% endblock %}

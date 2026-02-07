@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Commandes{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+
+{% if orders|length == 0 %}
+  <p>Aucune commande pour l’instant.</p>
+{% else %}
+  <ul>
+  {% for o in orders %}
+    <li>
+      <strong>Commande #{{ o.id }}</strong> — Statut: {{ o.status }}
+      <br>
+      Service: {{ o.service.title if o.service else o.service_id }}
+        {% if current_user.is_authenticated and current_user.role == "PROVIDER" %}
+        <form method="post" action="/orders/{{ o.id }}/accept" style="display:inline">
+          <button type="submit">Accepter</button>
+        </form>
+        <form method="post" action="/orders/{{ o.id }}/reject" style="display:inline">
+          <button type="submit">Refuser</button>
+        </form>
+      {% endif %}
+    </li>
+    <hr>
+  {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}
